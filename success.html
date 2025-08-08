@@ -1,0 +1,81 @@
+<html>
+<head>
+    <title>Booking Success</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e6ffee;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        h1 {
+            color: green;
+            font-size: 36px;
+        }
+
+        .ticket {
+            margin: 30px auto;
+            padding: 20px;
+            width: 400px;
+            background-color: white;
+            border: 2px dashed #00b894;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .ticket h2 {
+            text-align: center;
+            color: #007acc;
+        }
+
+        .ticket p {
+            font-size: 16px;
+            margin: 8px 0;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            text-decoration: none;
+            padding: 10px 20px;
+            background-color: #007acc;
+            color: white;
+            border-radius: 5px;
+        }
+
+        a:hover {
+            background-color: #005f99;
+        }
+    </style>
+</head>
+<body>
+
+    <h1> Congratulations!</h1>
+    <p>Your ticket has been booked successfully.</p>
+
+    <div class="ticket" id="ticket">
+        <h2>Travel Ticket</h2>
+        <!-- Details will be inserted by JS -->
+    </div>
+
+    <a href="index.html">Book Another Ticket</a>
+
+    <script>
+        const ticketData = JSON.parse(localStorage.getItem('ticketDetails'));
+
+        if (ticketData) {
+            document.getElementById("ticket").innerHTML += `
+                <p><strong>Passenger Name:</strong> ${ticketData.name}</p>
+                <p><strong>From:</strong> ${ticketData.source}</p>
+                <p><strong>To:</strong> ${ticketData.destination}</p>
+                <p><strong>Number of Passengers:</strong> ${ticketData.passengers}</p>
+                <p><strong>Price per Ticket:</strong> ₹${ticketData.price}</p>
+                <p><strong>Total Price:</strong> ₹${ticketData.total}</p>
+            `;
+        } else {
+            document.getElementById("ticket").innerHTML = "<p>⚠️ No ticket data found.</p>";
+        }
+    </script>
+</body>
+</html>

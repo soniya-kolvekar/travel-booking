@@ -1,0 +1,129 @@
+<html>
+<head>
+    <title>Travel Booking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f8ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #007acc;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .total {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: rgb(16, 105, 16);
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px;
+            width: 100%;
+            background-color: #007acc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #005f99;
+        }
+    </style>
+
+    <script>
+        function updateTotal() {
+            const passengers = document.getElementById('passengers').value;
+            const price = document.getElementById('price').value;
+
+            const totalElement = document.getElementById('total');
+            if (passengers && price && passengers > 0 && price > 0) {
+                const total = passengers * price;
+                totalElement.textContent = "Total Price: ₹" + total;
+            } else {
+                totalElement.textContent = "";
+            }
+        }
+
+        function bookTicket() {
+            const name = document.getElementById('name').value;
+            const source = document.getElementById('source').value;
+            const destination = document.getElementById('destination').value;
+            const passengers = document.getElementById('passengers').value;
+            const price = document.getElementById('price').value;
+
+            if (!name || !source || !destination || !passengers || !price) {
+                alert("Please fill all fields!");
+                return;
+            }
+            const ticket={
+                name,
+                source,
+                destination,
+                passengers,
+                price,
+                total: passengers*price
+            };
+            localStorage.setItem('ticketDetails',JSON.stringify(ticket));
+
+            window.location.href = "success.html";
+        }
+    </script>
+</head>
+<body>
+    
+    <div class="container">
+        <h1>Travel Booking Form</h1>
+        <form id="bookingForm">
+            <label for="name">Passenger Name:</label>
+            <input type="text" id="name">
+
+            <label for="source">Source:</label>
+            <input type="text" id="source">
+
+            <label for="destination">Destination:</label>
+            <input type="text" id="destination">
+
+            <label for="passengers">Number of Passengers:</label>
+            <input type="number" id="passengers" oninput="updateTotal()">
+
+            <label for="price">Price per Ticket (₹):</label>
+            <input type="number" id="price" oninput="updateTotal()">
+
+            <p class="total" id="total"></p>
+        </form>
+
+        <button onclick="bookTicket()">Submit Booking</button>
+    </div>
+</body>
+</html>
